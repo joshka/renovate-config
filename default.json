@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared dependency update rules for joshka's repositories",
+  "extends": ["config:best-practices"],
+  "ignorePresets": ["helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "rebaseWhen": "conflicted",
+  "platformAutomerge": false,
+  "major": {
+    "dependencyDashboardApproval": true
+  },
+  "packageRules": [
+    {
+      "description": "One PR per ecosystem for compatible updates",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "{{manager}} non-major",
+      "groupSlug": "{{manager}}-non-major"
+    },
+    {
+      "description": "Merge compatible updates once every check passes. Actions and Docker images wait for a person",
+      "matchManagers": ["cargo", "npm", "mise"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "lockFileMaintenance"],
+      "automerge": true
+    },
+    {
+      "description": "Change Cargo.toml only when its range excludes the new version",
+      "matchManagers": ["cargo"],
+      "rangeStrategy": "update-lockfile"
+    },
+    {
+      "description": "0.x to 0.y is a breaking change in Rust, so each gets its own PR and a person merges it",
+      "matchManagers": ["cargo"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^0\\./",
+      "groupName": null,
+      "groupSlug": null,
+      "automerge": false
+    },
+    {
+      "description": "Toolchains pinned in workflows usually match rust-version, so bump both by hand",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["rust"],
+      "enabled": false
+    },
+    {
+      "description": "Images that these repositories publish themselves",
+      "matchPackageNames": ["ghcr.io/joshka/**"],
+      "enabled": false
+    }
+  ]
+}
