@@ -3,7 +3,7 @@
   "description": "A person merges every update. For repositories without checks that can be relied on",
   "packageRules": [
     {
-      "matchPackageNames": ["*"],
+      "matchManagers": ["cargo", "npm", "mise"],
       "automerge": false
     }
   ]
