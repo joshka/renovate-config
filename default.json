@@ -12,6 +12,12 @@
   },
   "packageRules": [
     {
+      "description": "config:best-practices sets 3 days for npm, which overrides the top-level minimumReleaseAge",
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
       "description": "One PR per ecosystem for compatible updates",
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "{{manager}} non-major",
