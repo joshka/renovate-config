@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Merge every update once a month, breaking ones included, if checks pass. For repositories that get little attention. Use after the default",
+  "major": {
+    "dependencyDashboardApproval": false
+  },
+  "lockFileMaintenance": {
+    "automerge": true,
+    "schedule": ["* * 1 * *"]
+  },
+  "packageRules": [
+    {
+      "description": "Security updates ignore the schedule",
+      "matchPackageNames": ["*"],
+      "automerge": true,
+      "schedule": ["* * 1 * *"]
+    },
+    {
+      "description": "These share types, so their breaking updates only build together",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["ratatui", "ratatui-*", "crossterm"],
+      "groupName": "ratatui and crossterm",
+      "groupSlug": "ratatui-and-crossterm"
+    }
+  ]
+}

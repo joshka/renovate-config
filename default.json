@@ -18,10 +18,17 @@
       "groupSlug": "{{manager}}-non-major"
     },
     {
-      "description": "Merge compatible updates once every check passes. Actions and Docker images wait for a person",
+      "description": "Merge compatible updates once every check passes. Docker images wait for a person",
       "matchManagers": ["cargo", "npm", "mise"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest", "lockFileMaintenance"],
       "automerge": true
+    },
+    {
+      "description": "Actions release often, so take compatible updates once a month",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "automerge": true,
+      "schedule": ["* * 1 * *"]
     },
     {
       "description": "Change Cargo.toml only when its range excludes the new version",
