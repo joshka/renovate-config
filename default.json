@@ -4,6 +4,7 @@
   "extends": ["config:best-practices"],
   "ignorePresets": ["helpers:pinGitHubActionDigests"],
   "minimumReleaseAge": "7 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "internalChecksFilter": "strict",
   "rebaseWhen": "conflicted",
   "platformAutomerge": false,
