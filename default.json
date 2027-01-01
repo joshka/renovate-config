@@ -5,6 +5,9 @@
   "ignorePresets": ["helpers:pinGitHubActionDigests"],
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgePackageManagerSync": true,
+  "constraints": {
+    "rust": "1.101"
+  },
   "internalChecksFilter": "strict",
   "rebaseWhen": "conflicted",
   "platformAutomerge": false,
